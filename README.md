@@ -3,31 +3,38 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Publish Docker](https://github.com/TylerSmart/FullStackTemplate/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/TylerSmart/FullStackTemplate/actions/workflows/docker-publish.yml)
 
-**FullStackTemplate** is a production-ready, self-hostable full-stack starter template built with **ASP.NET Core 10**, **Entity Framework Core (SQL Server)**, and **Angular 22 (Material 3)**. It provides authentication (local JWT + external OIDC/SSO), automatic database migrations, entity auditing, customizable theming, multi-arch Docker packaging, and NAS/homelab deployment guides out of the box.
+**FullStackTemplate** is a production-ready, self-hostable full-stack starter template built with **ASP.NET Core 10**, **Entity Framework Core (SQL Server)**, and **Angular 22 (Material 3)**. It provides persistent authentication (local JWT + external OIDC/SSO with JWKS validation), account settings, Personal Access Tokens & an embedded MCP server, database-persisted Material 3 theming, installable PWA support, automatic database migrations, entity auditing, multi-arch Docker packaging, and NAS/homelab deployment guides out of the box.
 
 > [!IMPORTANT]
-> **Starting a new project from this template?**
-> Follow the **[Template Usage & Project Rename Guide](docs/template-usage.md)** for a single PowerShell script and step-by-step instructions to rename `FullStackTemplate` (`full-stack-template`, `fullstacktemplate`) to your new project's name and automatically assign a **randomized external host port** so your deployed apps never collide on your NAS.
+> **Starting a new project from this template (or syncing an existing fork)?**
+> Follow the **[Template Usage & Project Rename Guide](docs/template-usage.md)** and **[Upstream Template Sync Guide](docs/template-sync.md)** — generic `App.*` project folders/namespaces stay intact while branding lives in `Client/src/app/app.branding.ts`, `API/appsettings*.json`, and `docker-compose.yml` so upstream template improvements merge cleanly via `.\scripts\merge-template.ps1`.
 
 ---
 
 ## What's Included ("The Bones")
 
-- **Authentication & Single Sign-On (SSO / OIDC)**:
-  - Local email/password registration & login with PBKDF2-SHA256 password hashing and JWT bearer tokens.
-  - External OIDC / OAuth 2.0 support (Google, Authentik, Keycloak, Microsoft Entra ID) with automatic account linking and user provisioning via `DualBearerAuthenticationHandler`.
+- **Authentication, Resilience & Single Sign-On (SSO / OIDC)**:
+  - Local email/password registration & login with PBKDF2-SHA256 password hashing and persistent JWT sessions resilient across API restarts.
+  - External OIDC / OAuth 2.0 support (Google, Authentik, Keycloak, Microsoft Entra ID) with JWKS/discovery cryptographic token validation via `DualBearerAuthenticationHandler`.
+  - Self-service **Account Settings Dialog** for updating username, email, and password (including setting a password on external-only accounts).
+- **Personal Access Tokens & Embedded MCP Server (`/api/mcp`)**:
+  - Manage SHA-256 hashed `pat_...` tokens from Account Settings with expiration and revocation controls.
+  - Stateless Streamable HTTP Model Context Protocol server (`ModelContextProtocol.AspNetCore`) authenticated via `PersonalAccessTokenAuthenticationHandler`.
+- **Installable Progressive Web App (PWA)**:
+  - Angular Service Worker (`@angular/service-worker`), `site.webmanifest`, `SpaHosting` no-cache headers for SW control files, and a cross-platform install prompt dialog.
 - **Clean Architecture & EF Core Data Layer**:
-  - Separated into `.API`, `.Core`, `.Data`, and `.Infrastructure` projects.
+  - Generic `App.*` layout (`API/`, `Client/`, `Core/`, `Data/`, `Infrastructure/`, `Tests/`, `App.slnx`).
   - Automatic startup database creation & schema migration (`db.Database.Migrate()`).
   - Automatic `CreatedAt`/`CreatedBy`/`ModifiedAt`/`ModifiedBy` auditing via `IAuditable` and `AuditSaveChangesInterceptor`.
-- **Dynamic Material 3 Theming**:
-  - Light, Dark, and System theme modes with a live **Theme Customizer Dialog** supporting custom primary/secondary/tertiary color palettes and typography persisted in `localStorage`.
+- **Database-Synced Material 3 Theming**:
+  - Light, Dark, and System theme modes with a live **Theme Customizer Dialog** supporting custom primary/secondary/tertiary color palettes and typography persisted to `User.ThemeSettings` and `localStorage`.
 - **Sample End-to-End CRUD Vertical Slice (`TodoItem`)**:
-  - Reference implementation spanning Entity, EF Core Configuration, Core Service Interface, Data Service with ownership checks, REST Controller (`TodosController`), OpenAPI/Scalar docs, Angular Service, Dashboard UI, and Unit/Integration Tests.
+  - Reference implementation spanning Entity, EF Core Configuration, Core Service Interface, Data Service with ownership checks, REST Controller (`TodosController`), MCP Tools (`TodoMcpTools`), OpenAPI/Scalar docs, Angular Shell & Dashboard UI, and Unit/Integration/Playwright E2E tests.
 - **Unified Single-Container Deployment**:
-  - Multi-stage `Dockerfile` that compiles the Angular SPA into the ASP.NET Core `wwwroot` directory and publishes multi-arch (`linux/amd64`, `linux/arm64`) images to GitHub Container Registry (GHCR).
-- **Developer Experience & Quality Gates**:
+  - Multi-stage, native-platform cross-compiling `Dockerfile` (`$BUILDPLATFORM` + `ARG TARGETARCH`) publishing multi-arch (`linux/amd64`, `linux/arm64`) images to GitHub Container Registry (GHCR).
+- **Developer Experience, AI Workflows & Quality Gates**:
   - Pre-commit hooks via Husky + `lint-staged` running ESLint, Prettier, and CSharpier automatically.
+  - Standardized AI agent rules (`.agents/rules/`) and two-phase planning/execution skills (`plan-phase` & `execute-phase`).
   - Local SQL Server Docker container orchestration (`scripts/ensure-local-infra.ps1`).
 
 ---
@@ -36,10 +43,10 @@
 
 | Layer | Technology |
 |---|---|
-| **Frontend** | [Angular 22](https://angular.dev/), TypeScript, Angular Material 3, RxJS, Signals |
-| **Backend** | [ASP.NET Core 10](https://dotnet.microsoft.com/), [Scalar](https://scalar.com/) OpenAPI, Serilog |
+| **Frontend** | [Angular 22](https://angular.dev/), TypeScript, Angular Material 3, Signals, PWA Service Worker |
+| **Backend** | [ASP.NET Core 10](https://dotnet.microsoft.com/), [Scalar](https://scalar.com/) OpenAPI, MCP Server, Serilog |
 | **Data & ORM** | [Microsoft SQL Server 2022](https://www.microsoft.com/sql-server), Entity Framework Core 10 |
-| **Testing** | MSTest + `WebApplicationFactory` (In-Memory DB Integration Tests), Vitest (Angular Unit Tests), Playwright (E2E) |
+| **Testing** | MSTest v4 (`Microsoft.Testing.Platform`) + `WebApplicationFactory`, Vitest, Playwright E2E with failure artifact bundles |
 | **Packaging** | Docker, Docker Compose, Multi-Arch Container Images via GitHub Actions |
 
 ---
@@ -58,7 +65,6 @@ services:
     restart: unless-stopped
     ports:
       # Randomized host port (62949 -> 8080) to avoid port collisions across multiple apps on your NAS/server.
-      # The template initialization script (docs/template-usage.md) automatically generates a unique random port per project.
       - "62949:8080"
     environment:
       ASPNETCORE_ENVIRONMENT: Production
@@ -94,25 +100,19 @@ volumes:
   sqlserver_data:
 ```
 
-Run:
-
-```bash
-docker compose up -d
-```
-
-Open `http://localhost:62949` (or your project's randomized host port) in your web browser.
+Run `docker compose up -d` and open `http://localhost:62949` in your web browser.
 
 ---
 
 ## Documentation
 
-All documentation is organized in the [`docs/`](docs/) directory using consistent `kebab-case` naming:
-
-- 🧩 **[Template Usage & Rename Guide](docs/template-usage.md)** — How to fork/use this template, rename `FullStackTemplate` to your new project name, and auto-assign a randomized host port.
-- 🐳 **[Production Docker Deployment Guide](docs/deployment/docker-deployment.md)** — Step-by-step production deployment with reverse proxies (Nginx, Caddy, Traefik, Cloudflare Tunnel), automated backups, and environment tuning.
-- 🚀 **[TrueNAS Scale Deployment Guide](docs/deployment/truenas-scale.md)** — Native Docker Compose setup for TrueNAS Scale (Electric Eel 24.10+) and Dragonfish (24.04), ZFS datasets, and automated snapshots.
+- 🧩 **[Template Usage & Project Setup Guide](docs/template-usage.md)** — How to start a new project from this template while keeping `App.*` compatibility for future template syncs.
+- 🔄 **[Upstream Template Sync Guide](docs/template-sync.md)** — How to merge upstream `FullStackTemplate` updates cleanly into downstream forks using `scripts/merge-template.ps1`.
+- 🐳 **[Production Docker Deployment Guide](docs/deployment/docker-deployment.md)** — Step-by-step production deployment with reverse proxies, backups, and environment configuration.
+- 🚀 **[TrueNAS Scale Deployment Guide](docs/deployment/truenas-scale.md)** — Native Docker Compose setup for TrueNAS Scale and ZFS datasets.
 - 🔐 **[OIDC & SSO Authentication Guide](docs/deployment/oidc-authentication.md)** — Configure Single Sign-On with Google OAuth 2.0, Authentik, Keycloak, or Microsoft Entra ID.
-- 🛠️ **[Contributing & Development Guide](docs/contributing.md)** — Workstation setup (.NET 10 & Angular 22), database migrations (EF Core), code styling, and test execution.
+- 🎭 **[Playwright E2E Testing & Debugging Guide](docs/e2e-testing-and-debugging.md)** — Running, visually debugging, and inspecting failure artifacts for Playwright tests.
+- 🛠️ **[Contributing & Development Guide](docs/contributing.md)** — Workstation setup, EF Core migrations, code formatting, and test execution.
 
 ---
 

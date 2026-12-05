@@ -41,13 +41,13 @@
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| **Frontend** | [Angular 22](https://angular.dev/), TypeScript, Angular Material 3, Signals, PWA Service Worker |
-| **Backend** | [ASP.NET Core 10](https://dotnet.microsoft.com/), [Scalar](https://scalar.com/) OpenAPI, MCP Server, Serilog |
-| **Data & ORM** | [Microsoft SQL Server 2022](https://www.microsoft.com/sql-server), Entity Framework Core 10 |
-| **Testing** | MSTest v4 (`Microsoft.Testing.Platform`) + `WebApplicationFactory`, Vitest, Playwright E2E with failure artifact bundles |
-| **Packaging** | Docker, Docker Compose, Multi-Arch Container Images via GitHub Actions |
+| Layer          | Technology                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| **Frontend**   | [Angular 22](https://angular.dev/), TypeScript, Angular Material 3, Signals, PWA Service Worker                          |
+| **Backend**    | [ASP.NET Core 10](https://dotnet.microsoft.com/), [Scalar](https://scalar.com/) OpenAPI, MCP Server, Serilog             |
+| **Data & ORM** | [Microsoft SQL Server 2022](https://www.microsoft.com/sql-server), Entity Framework Core 10                              |
+| **Testing**    | MSTest v4 (`Microsoft.Testing.Platform`) + `WebApplicationFactory`, Vitest, Playwright E2E with failure artifact bundles |
+| **Packaging**  | Docker, Docker Compose, Multi-Arch Container Images via GitHub Actions                                                   |
 
 ---
 
@@ -113,6 +113,7 @@ Run `docker compose up -d` and open `http://localhost:62949` in your web browser
 - 🔐 **[OIDC & SSO Authentication Guide](docs/deployment/oidc-authentication.md)** — Configure Single Sign-On with Google OAuth 2.0, Authentik, Keycloak, or Microsoft Entra ID.
 - 🎭 **[Playwright E2E Testing & Debugging Guide](docs/e2e-testing-and-debugging.md)** — Running, visually debugging, and inspecting failure artifacts for Playwright tests.
 - 🛠️ **[Contributing & Development Guide](docs/contributing.md)** — Workstation setup, EF Core migrations, code formatting, and test execution.
+- 🏷️ **[Versioning & Release Guide](docs/releasing.md)** — Cutting versioned `v*.*.*` releases via Git tags or GitHub Releases to publish GHCR images.
 
 ---
 

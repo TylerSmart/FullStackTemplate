@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/branding/social-banner-1280x640.svg" alt="FullStackTemplate — Self-hosted .NET 10, Angular 22 &amp; Material 3 starter template" width="100%" />
+</p>
+
 # FullStackTemplate (.NET 10 + Angular 22)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -114,6 +118,7 @@ Run `docker compose up -d` and open `http://localhost:62949` in your web browser
 - 🎭 **[Playwright E2E Testing & Debugging Guide](docs/e2e-testing-and-debugging.md)** — Running, visually debugging, and inspecting failure artifacts for Playwright tests.
 - 🛠️ **[Contributing & Development Guide](docs/contributing.md)** — Workstation setup, EF Core migrations, code formatting, and test execution.
 - 🏷️ **[Versioning & Release Guide](docs/releasing.md)** — Cutting versioned `v*.*.*` releases via Git tags or GitHub Releases to publish GHCR images.
+- 🎨 **[Brand Assets & Monochrome Guidelines](docs/branding/README.md)** — VectorCraft master brand suite, monochrome SVG/PNG assets, and Material 3 adaptive tokens.
 
 ---
 

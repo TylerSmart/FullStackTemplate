@@ -90,6 +90,7 @@ export class DashboardComponent implements OnInit {
       TodoDialogComponent,
       {
         width: '480px',
+        maxWidth: '95vw',
       },
     );
 
@@ -119,6 +120,7 @@ export class DashboardComponent implements OnInit {
       TodoDialogComponent,
       {
         width: '480px',
+        maxWidth: '95vw',
         data: { todo },
       },
     );
@@ -173,11 +175,13 @@ export class DashboardComponent implements OnInit {
 
   deleteTodo(todo: TodoItemDto): void {
     const confirmRef = this.dialog.open(ConfirmDialogComponent, {
+      width: '420px',
+      maxWidth: '95vw',
       data: {
         title: 'Delete Task',
         message: `Are you sure you want to delete "${todo.title}"? This action cannot be undone.`,
         confirmText: 'Delete',
-        confirmColor: 'warn',
+        isDestructive: true,
       },
     });
 

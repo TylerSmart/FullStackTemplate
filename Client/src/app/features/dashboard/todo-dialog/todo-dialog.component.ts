@@ -9,6 +9,7 @@ import {
   MatDialogTitle,
 } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { TodoItemDto } from '../../../core/models/todo.models';
 
@@ -30,6 +31,7 @@ export interface TodoDialogResult {
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
+    MatIconModule,
   ],
   selector: 'app-todo-dialog',
   templateUrl: './todo-dialog.component.html',

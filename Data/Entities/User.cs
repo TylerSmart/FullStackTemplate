@@ -20,6 +20,8 @@ public sealed class User : IAuditable
 
     public string? ThemeSettings { get; set; }
 
+    public bool IsAdmin { get; set; }
+
     public DateTimeOffset CreatedAt { get; set; }
 
     public string CreatedBy { get; set; } = "System";
@@ -30,6 +32,8 @@ public sealed class User : IAuditable
 
     public ICollection<PersonalAccessToken> PersonalAccessTokens { get; set; } =
         new List<PersonalAccessToken>();
+
+    public ICollection<UserInvite> CreatedInvites { get; set; } = new List<UserInvite>();
 
     public ICollection<TodoItem> TodoItems { get; set; } = new List<TodoItem>();
 }

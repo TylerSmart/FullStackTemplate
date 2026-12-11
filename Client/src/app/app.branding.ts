@@ -13,6 +13,8 @@ export const APP_BRAND_MARK_LIGHT_SRC: string | null = 'branding/mark-mono-black
 export const APP_LOGIN_SUBTITLE = 'Sign in to manage your workspace and tasks';
 export const APP_REGISTER_SUBTITLE = 'Create an account to get started with FullStackTemplate';
 export const APP_PWA_SUBTITLE = 'Add to your Home Screen for quick, full-screen access';
+export const APP_PUSH_DESCRIPTION =
+  'Receive real-time push notifications on this device—even when the app is closed.';
 export const APP_PWA_SUPPRESS_UPDATE_URL_SEGMENTS: readonly string[] = [];
 
 export const APP_PREVIEW_HEADING = 'FullStackTemplate Workspace';

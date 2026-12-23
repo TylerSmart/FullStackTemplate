@@ -44,3 +44,40 @@ export const APP_MCP_CAPABILITIES: readonly { readonly icon: string; readonly la
   { icon: 'manage_accounts', label: 'Account Context' },
   { icon: 'bolt', label: 'Streamable HTTP' },
 ];
+
+export interface AppLegalScope {
+  readonly scope: string;
+  readonly purpose: string;
+}
+
+export interface AppLegalConfig {
+  readonly appSummary: string;
+  readonly features: readonly string[];
+  readonly dataCollected: readonly string[];
+  readonly googleApiScopes?: readonly AppLegalScope[];
+  readonly thirdPartyServices: readonly string[];
+  readonly repositoryUrl: string;
+  readonly lastUpdated: string;
+}
+
+export const APP_LEGAL: AppLegalConfig = {
+  appSummary:
+    'A self-hosted workspace and task management application built with .NET, Angular, and Material 3, featuring single-sign-on authentication, customizable themes, Web Push notifications, and Model Context Protocol (MCP) integration.',
+  features: [
+    'Organize and track workspace tasks with offline-friendly progressive web app support',
+    'Customize Material 3 light, dark, and accent color palettes and typography per account',
+    'Authenticate with local credentials or configured OIDC/OAuth identity providers such as Google and Microsoft',
+    'Connect external AI assistants and automation clients using scoped OAuth clients and personal access tokens via MCP',
+  ],
+  dataCollected: [
+    'Account profile information such as your username, email address, and external sign-in provider identifier',
+    'Workspace items, tasks, preferences, and theme customizations stored inside your self-hosted instance',
+    'Optional Web Push subscription endpoints and personal access / OAuth client tokens created in account settings',
+  ],
+  thirdPartyServices: [
+    'Optional OIDC/OAuth identity providers configured by your instance administrator (such as Google or Microsoft)',
+    'Google Fonts stylesheets loaded by the web client unless customized or disabled by your deployment',
+  ],
+  repositoryUrl: 'https://github.com/TylerSmart/FullStackTemplate',
+  lastUpdated: 'December 23, 2026',
+};

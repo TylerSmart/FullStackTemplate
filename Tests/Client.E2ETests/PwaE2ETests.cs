@@ -137,9 +137,9 @@ public sealed class PwaE2ETests : E2ETestBase
         await Expect(checkUpdateBtn).ToContainTextAsync("Check for Updates");
         await checkUpdateBtn.ClickAsync();
 
-        var snackbar = Page.Locator("mat-snack-bar-container, .mdc-snackbar");
-        await Expect(snackbar)
-            .ToContainTextAsync("FullStackTemplate is up to date.", new() { Timeout = 15000 });
+        var snackbar = Page.Locator("mat-snack-bar-container")
+            .Filter(new() { HasText = "FullStackTemplate is up to date." });
+        await Expect(snackbar).ToBeVisibleAsync(new() { Timeout = 15000 });
 
         await Page.SetViewportSizeAsync(360, 640);
         await userMenuBtn.ClickAsync();

@@ -136,6 +136,18 @@ public sealed class NavigationAndThemeE2ETests : E2ETestBase
         await AssertDialogMobileHeaderAndBoundsAsync(themeDialog, 360, "theme dialog");
         await themeDialog.Locator("button.close-btn").ClickAsync();
         await Expect(themeDialog).Not.ToBeVisibleAsync();
+
+        // Legal page at 360px should have no horizontal overflow and crisp CTA button
+        await Page.GotoAsync($"{ServerUrl}/about");
+        await Expect(Page.Locator("h1")).ToContainTextAsync("FullStackTemplate");
+        await AssertNoHorizontalOverflowAsync("about legal page at 360px");
+        var legalNavRadius = await Page.Locator(".legal-nav")
+            .EvaluateAsync<string>("el => getComputedStyle(el).borderTopLeftRadius");
+        Assert.AreEqual(
+            "16px",
+            legalNavRadius,
+            "Legal nav on mobile should use rounded-rect corners, not 9999px oval."
+        );
     }
 
     [TestMethod]

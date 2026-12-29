@@ -222,6 +222,24 @@ select {
   }
 }
 
+.compact-button-toggles {
+  --mat-button-toggle-height: 36px;
+  --mat-button-toggle-label-text-size: 0.8125rem;
+  --mat-button-toggle-shape: 9999px;
+  max-width: 100%;
+}
+
+mat-toolbar:is(.top-bar, .auth-header, .legal-header, .consent-header) {
+  --mat-toolbar-container-background-color: transparent;
+  --mat-toolbar-container-text-color: var(--mat-sys-on-surface);
+  --mat-toolbar-standard-height: auto;
+  --mat-toolbar-mobile-height: auto;
+  height: auto;
+  min-height: 0;
+  white-space: normal;
+  font: inherit;
+}
+
 .mat-mdc-standard-chip .mdc-evolution-chip__text-label.mat-mdc-chip-action-label {
   display: inline-flex;
   align-items: center;
